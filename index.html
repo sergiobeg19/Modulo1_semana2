@@ -482,6 +482,237 @@ button.ruta-dia-item:hover .ruta-dia-shell {
   .ruta-dia-in { clip-path: none; border-radius: 11px; padding: 10px 12px 14px; }
 }
 
+/* Portada hexagonal Semana 2 (Unidad 2 · Convergencia IA-Ciberseguridad) */
+.s2-board {
+  background: #FFFFFF;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+.s2-head {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  background: #FFFFFF;
+  border-bottom: 1px solid #e6ece7;
+}
+.s2-head-tag {
+  background: #2c7129;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.s2-head-tit {
+  color: #111111;
+  font-weight: 700;
+  font-size: 1.08rem;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 260px;
+}
+.s2-hex-stage {
+  padding: 22px 14px 24px;
+  background: #FFFFFF;
+}
+.s2-hex-grid {
+  display: grid;
+  grid-template-columns: repeat(22, minmax(0, 1fr));
+  grid-template-rows: 112px 112px 112px;
+  align-items: stretch;
+  position: relative;
+}
+.hex-card {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  transition: transform .18s ease, filter .18s ease;
+}
+.hex-card:hover {
+  transform: translateY(-4px) scale(1.03);
+  z-index: 8;
+  filter: drop-shadow(0 8px 14px rgba(27, 76, 36, 0.22));
+}
+.hex-card:focus-visible {
+  outline: 3px solid var(--verde-osc);
+  outline-offset: 2px;
+  z-index: 9;
+}
+.hex-card.pos-1 { grid-column: 1 / 5; grid-row: 2 / 4; }
+.hex-card.pos-2 { grid-column: 4 / 8; grid-row: 1 / 3; }
+.hex-card.pos-3 { grid-column: 7 / 11; grid-row: 2 / 4; }
+.hex-card.pos-4 { grid-column: 10 / 14; grid-row: 1 / 3; }
+.hex-card.pos-5 { grid-column: 13 / 17; grid-row: 2 / 4; }
+.hex-card.pos-6 { grid-column: 16 / 20; grid-row: 1 / 3; }
+.hex-card.pos-7 { grid-column: 19 / 23; grid-row: 2 / 4; }
+.hex-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hex-verde .hex-bg path {
+  fill: #7bc04f;
+  stroke: #2b6e28;
+  transition: fill .18s ease;
+}
+.hex-blanco .hex-bg path {
+  fill: #FFFFFF;
+  stroke: #2b6e28;
+  transition: fill .18s ease;
+}
+.hex-verde:hover .hex-bg path { fill: #6cb340; }
+.hex-blanco:hover .hex-bg path { fill: #f2fbe8; }
+.hex-card.dia-hecho .hex-bg path { stroke: #1B4C24; stroke-width: 6; }
+.hex-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 13px 26px 18px;
+}
+.hex-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 999px;
+  border: 1.8px solid #1b3019;
+  padding: 3px 14px;
+  font-weight: 700;
+  font-size: .85rem;
+  color: #111111;
+  margin-bottom: 7px;
+  line-height: 1.15;
+}
+.hex-verde .hex-pill { background: #FFFFFF; }
+.hex-blanco .hex-pill { background: #d9f39a; }
+.hex-tit {
+  font-size: .8rem;
+  font-weight: 700;
+  color: #111111;
+  text-align: center;
+  line-height: 1.18;
+  margin-bottom: 6px;
+  max-width: 134px;
+}
+.hex-lista {
+  margin: 0;
+  padding: 0 0 0 14px;
+  font-size: .72rem;
+  line-height: 1.25;
+  color: #151b15;
+  width: 100%;
+  max-width: 136px;
+}
+.hex-lista li {
+  margin-bottom: 3px;
+}
+.hex-lista li:last-child {
+  margin-bottom: 0;
+}
+.s2-temas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 210px;
+  background: #296b27;
+  color: #FFFFFF;
+}
+.s2-tema {
+  padding: 15px 18px;
+}
+.s2-tema + .s2-tema {
+  border-left: 2px solid #e1d839;
+}
+.s2-tema h4 {
+  margin: 0 0 6px;
+  font-size: .92rem;
+  font-weight: 700;
+  color: #c7ec78;
+  text-align: center;
+}
+.s2-tema p {
+  margin: 0;
+  font-size: .8rem;
+  line-height: 1.38;
+  color: #f4f9f2;
+}
+.s2-temas-cta {
+  background: #7bc04f;
+  color: #0e140d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  padding: 14px 16px 14px 36px;
+  position: relative;
+}
+.s2-temas-cta::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  background: #296b27;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+@media (max-width: 1020px) {
+  .s2-hex-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  .hex-card,
+  .hex-card.pos-1, .hex-card.pos-2, .hex-card.pos-3, .hex-card.pos-4,
+  .hex-card.pos-5, .hex-card.pos-6, .hex-card.pos-7 {
+    grid-column: auto;
+    grid-row: auto;
+    clip-path: none;
+    border-radius: 14px;
+    border: 2.5px solid #2b6e28;
+    height: auto;
+    min-height: 158px;
+  }
+  .hex-verde { background: #7bc04f; }
+  .hex-blanco { background: #FFFFFF; }
+  .hex-bg { display: none; }
+  .hex-content { padding: 14px 16px; }
+  .hex-tit, .hex-lista { max-width: none; }
+  .s2-temas { grid-template-columns: 1fr; }
+  .s2-tema + .s2-tema { border-left: 0; border-top: 2px solid #e1d839; }
+  .s2-temas-cta { padding: 12px 16px; }
+  .s2-temas-cta::before { display: none; }
+}
+@media (max-width: 560px) {
+  .s2-hex-grid { grid-template-columns: 1fr; }
+}
+
 /* Pantalla previa de Instrucción · Hoja de papel con cartel sobre tapiz verde FET */
 .papel-tapiz {
   background-color: #dcefe3;
@@ -1797,74 +2028,66 @@ const Q10_FORO_113_URL = Q10_CURSO_URL;    // Reemplazar con el ancla exacta del
 // =========================================================
 const RUTA_SEMANA = [
   {
-    diaId: "dia1", corto: "Día 1", colorClase: "c-d1",
-    titulo: "Tu caso y la IA que defiende",
+    diaId: "dia1", corto: "Día 1", variante: "hex-verde", pos: "pos-1",
+    titulo: "Orientación, caso e IA que defiende",
     items: [
-      "Banco de casos (2.13)",
-      "Lectura: IA para defender (2.2)",
-      "Podcast de repaso"
-    ],
-    pie: "Ir al Día 1 →"
+      "Elige tu caso",
+      "Lectura: IA para defender"
+    ]
   },
   {
-    diaId: "dia2", corto: "Día 2", colorClase: "c-d2",
-    titulo: "Defender con IA y Parte A",
+    diaId: "dia2", corto: "Día 2", variante: "hex-blanco", pos: "pos-2",
+    titulo: "Réplicas foro y Parte A",
     items: [
-      "Videos ATT&CK, UEBA y SOC",
-      "Simulador de umbrales (2.9)",
-      "Inicio TryHackMe (2.11)"
-    ],
-    pie: "Ir al Día 2 →"
+      "Réplicas foro",
+      "Videos Defender con IA",
+      "Simulador y 2 gráficas"
+    ]
   },
   {
-    diaId: "dia3", corto: "Día 3", colorClase: "c-d3",
+    diaId: "dia3", corto: "Día 3", variante: "hex-verde", pos: "pos-3",
     titulo: "Seguridad de la IA",
     items: [
-      "Lectura: Seguridad de la IA (2.3)",
-      "Videos Prompt Injection y ATLAS",
-      "Avance en TryHackMe"
-    ],
-    pie: "Ir al Día 3 →"
+      "Lectura 2.3 y NIST AI 100-2",
+      "Videos Atacar a la IA",
+      "Avanza salas TryHackMe"
+    ]
   },
   {
-    diaId: "dia4", corto: "Día 4", colorClase: "c-d4",
-    titulo: "Parte B: Prompt Injection",
+    diaId: "dia4", corto: "Día 4", variante: "hex-blanco", pos: "pos-4",
+    titulo: "Laboratorio y Parte B",
     items: [
-      "Lab en Lakera / PortSwigger (2.10)",
-      "Registro de técnicas (.xlsx)",
-      "Borrador Parte B (2.12)"
-    ],
-    pie: "Ir al Día 4 →"
+      "Lab prompt injection 2.10",
+      "Registro de técnicas",
+      "Redacta Parte B informe"
+    ]
   },
   {
-    diaId: "dia5", corto: "Día 5", colorClase: "c-d5",
-    titulo: "IA del atacante e Infografía",
+    diaId: "dia5", corto: "Día 5", variante: "hex-verde", pos: "pos-5",
+    titulo: "IA en manos del atacante",
     items: [
-      "Lectura: IA del atacante (2.4)",
-      "Videos de deepfakes y fraude",
-      "Infografía Tres caras (2.6)"
-    ],
-    pie: "Ir al Día 5 →"
+      "Lectura 2.4 y videos",
+      "Infografía 2.6: ubica caso",
+      "Redacta Parte A informe"
+    ]
   },
   {
-    diaId: "dia6", corto: "Día 6", colorClase: "c-d6",
-    titulo: "Cierre Parte C e informe",
+    diaId: "dia6", corto: "Día 6", variante: "hex-blanco", pos: "pos-6",
+    titulo: "Cierra Parte C e informe",
     items: [
-      "5 salas TryHackMe al 100 %",
-      "Plantilla y rúbrica (2.12)",
-      "Revisión Partes A, B y C"
-    ],
-    pie: "Ir al Día 6 →"
+      "Termina 5 salas",
+      "Capturas y perfil público",
+      "Escribe Parte C y revisa rúbrica"
+    ]
   },
   {
-    diaId: "dia7", corto: "Día 7", colorClase: "c-d7",
+    diaId: "dia7", corto: "Día 7", variante: "hex-verde", pos: "pos-7",
     titulo: "Entrega de la práctica",
     items: [
-      "Informe de práctica <strong>20 %</strong>",
-      "Anexo TryHackMe + perfil",
-      "Notebook 2.9 ejecutado (.ipynb)"
-    ],
-    pie: "Ir al Día 7 →"
+      "Informe PDF 2.12 (20 %)",
+      "Anexo capturas Parte C",
+      "Notebook 2.9 (.ipynb)"
+    ]
   }
 ];
 
@@ -2413,36 +2636,64 @@ function renderInicioMapa(container) {
   const wrap = document.createElement("div");
   wrap.className = "ruta-wrap";
 
+  const hexSvg = `
+    <svg class="hex-bg" viewBox="0 0 220 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 60 3 L 160 3 Q 167 3 171 10 L 214 93 Q 217 100 214 107 L 171 190 Q 167 197 160 197 L 60 197 Q 53 197 49 190 L 6 107 Q 3 100 6 93 L 49 10 Q 53 3 60 3 Z" stroke-width="4.5" stroke-linejoin="round"/>
+    </svg>
+  `;
+
   const cardsHtml = RUTA_SEMANA.map(d => {
     const itemsDia = d.diaId ? RECURSOS.filter(r => r.diaId === d.diaId) : [];
     const hecho = itemsDia.length > 0 && itemsDia.every(r => completados.has(r.id));
     const listaHtml = d.items.map(it => `<li>${it}</li>`).join("");
     const okBadge = hecho ? '<span class="ruta-dia-ok" aria-label="Completado">✓</span>' : "";
-    const inner = `
-      <div class="ruta-dia-shell">
-        <div class="ruta-dia-in">
-          <div class="ruta-dia-pill ${d.colorClase}"><span>${d.corto}</span>${okBadge}</div>
-          <div class="ruta-dia-tit">${d.titulo}</div>
-          <ul class="ruta-dia-lista">${listaHtml}</ul>
-          <div class="ruta-dia-pie">${d.pie}</div>
+    return `
+      <button type="button" class="hex-card ${d.variante} ${d.pos}${hecho ? " dia-hecho" : ""}" data-dia="${d.diaId}" aria-label="Ir a ${d.corto}: ${d.titulo}">
+        ${hexSvg}
+        <div class="hex-content">
+          <div class="hex-pill"><span>${d.corto}</span>${okBadge}</div>
+          <div class="hex-tit">${d.titulo}</div>
+          <ul class="hex-lista">${listaHtml}</ul>
         </div>
-      </div>
+      </button>
     `;
-    return `<button type="button" class="ruta-dia-item${hecho ? " dia-hecho" : ""}" data-dia="${d.diaId}" aria-label="Ir a ${d.corto}: ${d.titulo}">${inner}</button>`;
   }).join("");
 
   wrap.innerHTML = `
-    <div class="ruta-intro">
-      <strong>2.1 Guía de la Unidad 2 · Semana 2 ·</strong> Las tres caras de la convergencia (IA que defiende, IA como objetivo de ataque e IA del atacante) y la práctica guiada (20 %). La semana 2 no tiene encuentro sincrónico: haz clic en cualquier día del <strong>Día 1 al Día 7</strong> para abrir su instructivo.
+    <div class="s2-board">
+      <div class="s2-head">
+        <div class="s2-head-tag">UNIDAD 2 / SEMANA 2</div>
+        <div class="s2-head-tit">CONVERGENCIA IA-CIBERSEGURIDAD: CASOS DE USO Y ADOPCIÓN SEGURA</div>
+      </div>
+
+      <div class="s2-hex-stage">
+        <div class="s2-hex-grid">${cardsHtml}</div>
+      </div>
+
+      <div class="s2-temas">
+        <div class="s2-tema">
+          <h4>1. IA para defender</h4>
+          <p>SOC aumentado, UEBA, MITRE ATT&amp;CK; prevalencia, umbral y costo para no saturar al analista.</p>
+        </div>
+        <div class="s2-tema">
+          <h4>2. Seguridad de la IA</h4>
+          <p>Prompt injection directa e indirecta, NIST AI 100-2 E2025, OWASP LLM y mapeo MITRE ATLAS.</p>
+        </div>
+        <div class="s2-tema">
+          <h4>3. IA en manos del atacante</h4>
+          <p>Estafas con IA en Colombia, deepfakes, banco de casos (2.13) y mapa de las tres caras (2.6).</p>
+        </div>
+        <div class="s2-temas-cta">TEMAS<br>CLAVE DE<br>LA UNIDAD</div>
+      </div>
     </div>
-    <div class="ruta-grid">${cardsHtml}</div>
+
     <div class="ruta-cta-bar">
-      <p class="ruta-leyenda">Al iniciar el <strong>Día 1</strong> eliges tu caso del banco 2.13 y comienzas con la lectura 2.2. Si tienes dudas, escribe al docente por Q10.</p>
+      <p class="ruta-leyenda">Haz clic en cualquier hexágono (<strong>Día 1 a Día 7</strong>) para abrir su instructivo y avanzar por las actividades de la Semana 2.</p>
       <button type="button" class="btn btn-prim btn-lg" id="btn-comenzar-ruta">Comenzar recorrido (Día 1) →</button>
     </div>
   `;
 
-  wrap.querySelectorAll("button.ruta-dia-item[data-dia]").forEach(btn => {
+  wrap.querySelectorAll("button.hex-card[data-dia]").forEach(btn => {
     btn.addEventListener("click", () => seleccionarInstructivoDia(btn.dataset.dia));
   });
   wrap.querySelector("#btn-comenzar-ruta").addEventListener("click", () => seleccionarInstructivoDia(DIAS[0].id));
